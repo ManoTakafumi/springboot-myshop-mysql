@@ -1,0 +1,81 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org" lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>MyShop - ホームページ</title>
+    <link rel="stylesheet" th:href="@{/css/destyle.css}">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<!--<h1>ようこそ、<span th:text="${username}">ユーザー</span>さん！</h1>-->
+<!--<p>これはログイン後のホームページです。</p>-->
+<header>
+    <div class="header-inner container">
+        <h1>MyShop</h1>
+        <nav>
+            <ul>
+                <li><a th:href="@{/home}">Home</a></li>
+                <li><a th:href="@{/products}">商品一覧</a></li>
+                <li><a th:href="@{/about}">About</a></li>
+<!--                <li><a th:href="@{/profile}">プロフィール</a></li>-->
+                <li><a th:href="@{/contact}">問い合わせ</a></li>
+                <li><a th:href="@{/login}">ログイン</a></li>
+                <li><a th:href="@{/logout}">ログアウト</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+<main>
+    <section class="hero">
+        <h2>ようこそ、MyShopへ！
+        <br>猫グッズ専門のオンラインストアです。</h2>
+    </section>
+
+    <!--  商品セクション  -->
+    <section class="recommended">
+        <h2>おすすめ商品</h2>
+        <div class="product-list">
+            <div class="product" th:each="p : ${recommendedProducts}">
+                <img th:src="@{${p[2]}}" alt="商品画像">
+                <h3 th:text="${p[0]}"></h3>
+                <p th:text="${p[1]}"></p>
+                <button>詳細を見る</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- カテゴリ -->
+    <section class="categories container">
+        <h2>カテゴリから探す</h2>
+        <div class="category-list">
+            <a th:href="@{/products(category='bed')}" class="category-card">
+                <img src="https://placehold.co/400x300?text=Cat+Bed&font=roboto&bg=F7F7F7&color=444" alt="ベッド">
+                <h3>ベッド</h3>
+            </a>
+            <a th:href="@{/products(category='food')}" class="category-card">
+                <img src="/images/food.jpg" alt="フード">
+                <h3>フード</h3>
+            </a>
+            <a th:href="@{/products(category='toy')}" class="category-card">
+                <img src="/images/toy.jpg" alt="おもちゃ">
+                <h3>おもちゃ</h3>
+            </a>
+            <a th:href="@{/products(category='care')}" class="category-card">
+                <img src="/images/care.jpg" alt="ケア用品">
+                <h3>ケア用品</h3>
+            </a>
+        </div>
+    </section>
+
+    <div class="center-btn">
+        <a th:href="@{/products}" class="btn">商品一覧を見る</a>
+    </div>
+</main>
+
+<footer>
+    <p>&copy; 2025 MyShop All rights reserved.</p>
+</footer>
+
+</body>
+</html>

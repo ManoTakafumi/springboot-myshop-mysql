@@ -1,0 +1,28 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf" lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>商品一覧</title>
+</head>
+<body>
+    <h2>商品一覧</h2>
+
+    <div th:each="item : ${products}">
+        <img th:src="${item.image}" width="100">
+        <p th:text="${item.name}"></p>
+        <p th:text="${item.description}"></p>
+        <p th:text="'価格: ¥' + ${item.price}"></p>
+        <p th:text="'在庫: ' + ${item.stock}"></p>
+
+        <!-- カートに入れる -->
+        <form th:action="@{/cart/add}" method="post">
+            <input type="hidden" name="productId" th:value="${item.id}">
+            <input type="number" name="quantity" value="1" min="1" max="99">
+            <button type="submit">カートに入れる</button>
+        </form>
+
+        <hr>
+    </div>
+</body>
+</html>

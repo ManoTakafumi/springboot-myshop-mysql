@@ -1,0 +1,55 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org" lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>このサイトについて</title>
+    <link rel="stylesheet" th:href="@{/css/destyle.css}">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <header>
+        <div class="header-inner container">
+            <h1><a th:href="@{/home}">MyShop</a></h1>
+            <nav>
+                <ul>
+                    <li><a th:href="@{/home}">Home</a></li>
+                    <li><a th:href="@{/products}">商品一覧</a></li>
+                    <li><a th:href="@{/about}">About</a></li>
+                    <li><a th:href="@{/contact}">問い合わせ</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="about-section">
+            <h2>このサイトについて</h2>
+            <p>MyShopは、猫と暮らす毎日をもっと楽しくする商品を紹介するサイトです。</p>
+
+            <div class="about-points">
+                <div class="point">
+                    <img src="/images/heart.jpg" alt="こだわり1">
+                    <h3>安心・安全な商品</h3>
+                    <p>厳選された素材と確かな品質の商品だけを取り扱っています。</p>
+                </div>
+                <div class="point">
+                    <img src="/images/delivery.jpg" alt="こだわり2">
+                    <h3>スピード配送</h3>
+                    <p>注文から最短翌日でお届け、猫ちゃんを待たせません。</p>
+                </div>
+                <div class="point">
+                    <img src="/images/community.jpg" alt="こだわり3">
+                    <h3>猫好きコミュニティ</h3>
+                    <p>レビューや投稿で猫好き同士がつながれる空間を目指しています。</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 MyShop. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>

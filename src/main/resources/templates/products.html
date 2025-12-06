@@ -1,0 +1,82 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org" lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>商品一覧 - MyShop</title>
+    <link rel="stylesheet" th:href="@{/css/destyle.css}">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <header>
+        <div class="header-inner container">
+            <h1>MyShop</h1>
+            <nav>
+                <ul>
+                    <li><a th:href="@{/home}">Home</a></li>
+                    <li><a th:href="@{/products}">商品一覧</a></li>
+                    <li><a th:href="@{/about}">About</a></li>
+                    <li><a th:href="@{/contact}">問い合わせ</a></li>
+                    <li><a th:href="@{/login}">ログイン</a></li>
+                    <li><a th:href="@{/logout}">ログアウト</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="product-section container">
+
+            <h2 class="page-title" th:text="${categoryName != null ? categoryName + 'の商品一覧' : '商品一覧'}">商品一覧</h2>
+
+            <!--   カテゴリ選択     -->
+            <form action="/products" method="get" class="filter-bar">
+                <select name="category">
+                    <option value="" th:selected="${category == null}">すべて</option>
+                    <option value="bed" th:selected="${category == 'bed'}">ベッド</option>
+                    <option value="food" th:selected="${category == 'food'}">フード</option>
+                    <option value="toy" th:selected="${category == 'toy'}">おもちゃ</option>
+                    <option value="care" th:selected="${category == 'care'}">ケア用品</option>
+                </select>
+
+                <!--   ソート選択    -->
+                <select name="sort">
+                    <option value="" th:selected="${sort == null}">並び替えなし</option>
+                    <option value="name" th:selected="${sort == 'name'}">名前順</option>
+                    <option value="price_asc" th:selected="${sort == 'price_asc'}">価格が安い順</option>
+                    <option value="price_desc" th:selected="${sort == 'price_desc'}">価格が高い順</option>
+                </select>
+
+                <button type="submit" class="btn">適用</button>
+            </form>
+<!--            <div class="filter-bar">-->
+<!--                <a th:href="@{/products(sort='name')}" class="btn">名前順</a>-->
+
+<!--                <a th:href="@{/products(sort='price_asc')}" class="btn">価格が安い順</a>-->
+
+<!--                <a th:href="@{/products(sort='price_desc')}" class="btn">価格が高い順</a>-->
+<!--            </div>-->
+
+            <div class="product-list">
+                <div class="product" th:each="product : ${productList}">
+                    <img th:src="@{/images/{img}(img=${product.image})}" alt="商品画像">
+                    <h3 th:text="${product.name}"></h3>
+                    <p th:text="${product.description}"></p>
+                    <p class="price" th:text="${'¥' + #numbers.formatInteger(product.price, 3) + ' (税込)'}">¥0 (税込)</p>
+                    <form th:action="@{/cart/add}" method="post">
+                        <input type="hidden" name="productId"        th:value="${product.id}">
+                        <input type="hidden" name="description" th:value="${product.description}">
+                        <input type="hidden" name="price"       th:value="${product.price}">
+                        <input type="hidden" name="image"       th:value="${product.image}">
+                        <button>カートに入れる</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 MyShop All rights reserved.</p>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,55 @@
+<!doctype html>
+<html xmlns:th="http://www.tthymeleaf.org" lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>お問い合わせ</title>
+    <link rel="stylesheet" th:href="@{/css/destyle.css}">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <header>
+        <div class="header-inner container">
+            <h1><a th:href="@{/home}">MyShop</a></h1>
+            <nav>
+                <ul>
+                    <li><a th:href="@{/home}">Home</a></li>
+                    <li><a th:href="@{/products}">商品一覧</a></li>
+                    <li><a th:href="@{/about}">About</a></li>
+                    <li><a th:href="@{/contact}">お問い合わせ</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="contact-section">
+            <h2>お問い合わせ</h2>
+            <p>ご意見・ご質問がありましたら、以下のフォームからご連絡ください。</p>
+
+            <form class="contact-form">
+                <label>お名前</label>
+                <input type="text" placeholder="例：田中　太郎">
+
+                <label>メールアドレス</label>
+                <input type="email" placeholder="例：example@mail.com">
+
+                <label>お問い合わせ種別</label>
+                <select>
+                    <option>商品について</option>
+                    <option>注文・配送について</option>
+                    <option>その他</option>
+                </select>
+                <label>お問い合わせ内容</label>
+                <textarea placeholder="ご用件を入力してください"></textarea>
+
+                <button type="submit">送信</button>
+            </form>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 MyShop. All rights reserved.</p>
+    </footer>
+</body>
+</html>

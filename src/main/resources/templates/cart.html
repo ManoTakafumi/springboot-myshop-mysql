@@ -1,0 +1,57 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org" lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>カート</title>
+    <link rel="stylesheet" th:href="@{/css/destyle.css}">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link rel="stylesheet" th:href="@{/css/cart.css}">
+</head>
+<body>
+    <h2 class="cart-title">ショッピングカート</h2>
+
+    <div th:if="${cart == null or cart.size() == 0}">
+        <p>カートは空です。</p>
+        <a class="back-link" th:href="@{/products}">商品一覧に戻る</a>
+    </div>
+    <div class="cart-container" th:if="${cart != null and cart.size() > 0}">
+
+        <div class="cart-item" th:each="item : ${cart}">
+            <div class="cart-img-box">
+                <img th:src="${item.image}" alt="商品画像">
+            </div>
+
+            <div class="cart-info">
+                <p class="cart-name" th:text="${item.name}"></p>
+                <p class="cart-desc" th:text="${item.description}"></p>
+                <p class="cart-price" th:text="${'単価: ¥' + #numbers.formatInteger(item.price, 3)}"></p>
+
+                <!-- 個数変更フォーム -->
+                <form th:action="@{/cart/update}" method="post">
+                    <input type="hidden" name="productId" th:value="${item.productId}">
+                    <input type="number" name="quantity" th:value="${item.quantity}" min="1" style="width: 40px;">
+                    <button type="submit" class="update-btn">変更</button>
+                </form>
+
+                <!-- 削除フォーム -->
+                <form th:action="@{/cart/remove}" method="post">
+                    <input type="hidden" name="productId" th:value="${item.productId}">
+                    <button type="submit" class="delete-btn">削除</button>
+                </form>
+
+                <p class="subtotal"
+                   th:text="${'小計:¥' + #numbers.formatInteger(item.price * item.quantity, 3)}"></p>
+
+            </div>
+        </div>
+
+        <!-- 合計金額 -->
+        <h3 class="total-price"
+            th:if="${cart != null and cart.size() > 0}"
+            th:text="${'合計:¥' + #numbers.formatInteger(total, 3)}"></h3>
+
+        <a class="back-link" th:href="@{/products}">商品一覧に戻る</a>
+    </div>
+</body>
+</html>

@@ -1,0 +1,105 @@
+/* タイトル */
+.cart-title {
+    text-align: center;
+    margin-top: 20px;
+}
+
+/* 空のカート */
+.cart-empty {
+    text-align: center;
+    margin-top: 50px;
+}
+
+/* カート全体 */
+.cart-container {
+    max-width: 900px;
+    margin: 30px auto;
+    padding: 15px;
+}
+
+/* 1アイテム */
+.cart-item {
+    display:grid;
+    grid-template-columns: 150px 1fr;
+    gap: 20px;
+    padding: 15px 0;
+    border-bottom: 1px solid #ddd;
+}
+
+.cart-item:last-child {
+    border-bottom: none;
+}
+
+/* 画像 */
+.cart-img-box img {
+    width: 150px;
+    height: 120px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+/* 商品名 */
+.cart-name {
+    font-size: 1.2rem;
+    font-weight: bold;
+}
+
+/* 説明 */
+.cart-desc {
+    margin: 5px 0;
+    color: #555;
+}
+
+/* 単価・小計 */
+.cart-price,
+.subtotal {
+    font-size: 1rem;
+    font-weight: bold;
+    margin: 5px 0;
+}
+
+/* 入力フォーム */
+.cart-form {
+    display: inline-block;
+    margin-right: 10px;
+}
+
+.cart-form input[type="number"] {
+    width: 50px;
+    padding: 4px;
+}
+
+/* ボタン */
+.update-btn {
+    padding: 5px 10px;
+    background-color: #4CAF50;
+    border: none;
+    border-radius: 6px;
+    color: white;
+    cursor: pointer;
+}
+
+.delete-btn {
+    padding: 5px 10px;
+    background-color: #f44336;
+    border: none;
+    border-radius: 6px;
+    color: white;
+    cursor: pointer;
+}
+
+/* 合計金額 */
+.total-price {
+    text-align: right;
+    margin-top: 30px;
+    font-size: 1.4rem;
+    font-weight: bold;
+}
+
+/* 戻るリンク */
+.back-link {
+    display: inline-block;
+    margin-top: 20px;
+    text-decoration: none;
+    color: #0066cc;
+}
